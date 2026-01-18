@@ -1,0 +1,63 @@
+# Dynamic Pricing Strategy Configuration
+
+# Product Categories to Focus On
+categories:
+  - electronics
+  - fashion
+  - skincare
+  - furniture
+
+# Data Collection Settings
+data:
+  cache_enabled: true
+  cache_ttl_hours: 24
+  max_products_per_category: 100
+  search_location: "United States"
+  
+# Price Elasticity Settings
+elasticity:
+  min_data_points: 10
+  significance_level: 0.05
+  elasticity_threshold:
+    elastic: 1.0
+    inelastic: 0.5
+
+# Model Settings
+model:
+  # XGBoost Settings (for demand prediction)
+  xgboost:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    random_state: 42
+  
+  # Reinforcement Learning Settings
+  reinforcement_learning:
+    algorithm: "PPO"
+    total_timesteps: 100000
+    learning_rate: 0.0003
+    n_steps: 2048
+    batch_size: 64
+    gamma: 0.99
+    ent_coef: 0.01
+    
+# Market Simulation Settings
+simulation:
+  episode_length: 30  # days
+  initial_stock: 1000
+  min_price_multiplier: 0.5
+  max_price_multiplier: 2.0
+  price_step_percent: 5
+  
+# Optimization Settings
+optimization:
+  price_bounds_percent:
+    min: 50
+    max: 200
+  optimization_method: "L-BFGS-B"
+  
+# Dashboard Settings
+dashboard:
+  theme: "dark"
+  default_cogs_percent: 40
+  refresh_interval_seconds: 60
